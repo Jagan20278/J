@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jagan Mohan Rao Kolli — Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #0f172a;
+      --bg-2: #0b1220;
+      --accent1: #6366f1; /* indigo-500 */
+      --accent2: #a855f7; /* purple-500 */
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+    html,body { height: 100%; }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav-backdrop {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Hero Blob */
+    .hero-blob {
+      position: absolute;
+      filter: blur(60px) saturate(1.1);
+      opacity: 0.55;
+      z-index: 0;
+      transform: translate3d(0,0,0);
+    }
+
+    /* Glass cards */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border-radius: 14px;
+    }
+
+    /* Fade & lift reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.995);
+      transition: opacity 700ms cubic-bezier(.2,.9,.3,1), transform 700ms cubic-bezier(.2,.9,.3,1);
+      will-change: transform, opacity;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Header animated gradient text */
+    .gradient-text {
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    /* Skill bars */
+    .skill-track {
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      transition: width 1000ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* Project card hover */
+    .proj-card {
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+    .proj-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+
+    /* Modal */
+    .modal-backdrop {
+      background: rgba(2,6,23,0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Footer */
+    a.icon-btn { transition: transform 160ms ease, color 160ms ease; }
+    a.icon-btn:hover { transform: translateY(-4px); color: var(--accent2); }
+
+    /* Responsive tweaks */
+    @media (max-width:640px){
+      .avatar { width: 96px; height: 96px; }
+    }
+
+    /* small animation for hero avatar */
+    @keyframes floaty {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .floaty { animation: floaty 4s ease-in-out infinite; }
+
+    /* subtle particle dots via pseudo element */
+    .particle-dots::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.25;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed w-full z-40 top-0 left-0">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="nav-backdrop glass flex items-center justify-between gap-4 py-3 px-4 rounded-b-xl shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white">J</div>
+          <div>
+            <a href="#home" class="text-sm font-semibold">Jagan Kolli</a>
+            <p class="text-xs text-slate-300">Software Engineer</p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="text-sm hover:underline">About</a>
+          <a href="#skills" class="text-sm hover:underline">Skills</a>
+          <a href="#projects" class="text-sm hover:underline">Projects</a>
+          <a href="#certs" class="text-sm hover:underline">Certifications</a>
+          <a href="#contact" class="text-sm hover:underline">Contact</a>
+          <a href="#contact" class="ml-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold shadow-lg">Hire Me</a>
+        </div>
+
+        <!-- mobile menu button -->
+        <div class="md:hidden">
+          <button id="mobileToggle" aria-label="Open menu" class="p-2 rounded-md bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-black/40 px-4 pt-4 pb-6">
+      <div class="flex flex-col gap-3">
+        <a href="#about" class="py-2 px-3 rounded-md hover:bg-white/5">About</a>
+        <a href="#skills" class="py-2 px-3 rounded-md hover:bg-white/5">Skills</a>
+        <a href="#projects" class="py-2 px-3 rounded-md hover:bg-white/5">Projects</a>
+        <a href="#contact" class="py-2 px-3 rounded-md hover:bg-white/5">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="relative min-h-[84vh] pt-20 pb-12">
+    <!-- background blobs -->
+    <svg class="hero-blob left-[-10%] top-[-15%] w-[520px] h-[520px]" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(300,300)">
+        <path d="M120,-160C158,-125,182,-78,190,-26C197,26,187,79,153,114C119,150,61,168,6,162C-49,156,-98,125,-137,87C-177,49,-207,4,-211,-46C-215,-96,-193,-152,-148,-187C-103,-222,-35,-235,20,-227C75,-219,139,-195,120,-160Z" fill="url(#g1)"/>
+      </g>
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0" stop-color="#6366f1"/>
+          <stop offset="1" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid md:grid-cols-2 items-center gap-8">
+        <!-- Intro -->
+        <div class="reveal" style="transition-delay:80ms;">
+          <div class="flex items-center gap-4">
+          <img src="jagan3.jpg" alt="Jagan avatar" class="avatar floaty">
+
+
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight gradient-text">Jagan Mohan Rao Kolli</h1>
+              <p class="text-sm text-slate-300 mt-1">Software Engineer • Cybersecurity Enthusiast • AWS & ML</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a href="mailto:jagankolli2004@gmail.com" class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm bg-white/6 hover:bg-white/8"✉️ jagankolli2004@gmail.com</a>
+                <a href="tel:+917013444653" class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm bg-white/6 hover:bg-white/8">📞 +91 70134 44653</a>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 text-slate-300 max-w-xl">
+            Final-year Computer Science student with 2+ years in full-stack development, AWS cloud architecture and cybersecurity.
+            I build secure, scalable systems and ML-powered detection tools for real-time threat analysis.
+          </p>
+
+          <div class="mt-6 flex gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold shadow-lg">See Projects</a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/8">Contact</a>
+          </div>
+
+          <div class="mt-6 flex gap-3 items-center">
+            <a class="icon-btn" href="https://github.com/Jagan20278" target="_blank" aria-label="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.97-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.17 1.76 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.56-.29-5.25-1.28-5.25-5.74 0-1.27.45-2.3 1.18-3.11-.12-.29-.51-1.45.11-3.02 0 0 .97-.31 3.18 1.19a11.02 11.02 0 012.9-.4c.99.01 1.99.13 2.9.4 2.2-1.5 3.17-1.19 3.17-1.19.63 1.58.24 2.74.12 3.02.73.81 1.18 1.84 1.18 3.11 0 4.47-2.69 5.45-5.25 5.73.41.35.77 1.04.77 2.1 0 1.52-.01 2.75-.01 3.12 0 .3.21.66.79.55A10.52 10.52 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            </a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/jagan-k-90ab39306/" target="_blank" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.762 0 5-2.24 5-5v-14c0-2.76-2.238-5-5-5zM7 19H4V8h3v11zM5.5 6.27c-.97 0-1.75-.78-1.75-1.75S4.53 2.77 5.5 2.77 7.25 3.55 7.25 4.52 6.47 6.27 5.5 6.27zM20 19h-3v-5.6c0-3.37-4-3.12-4 0V19h-3V8h3v1.76C16.4 7.17 20 6.97 20 10.34V19z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero right: highlight cards -->
+        <div class="reveal space-y-4" style="transition-delay:140ms;">
+          <div class="glass p-5 proj-card">
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <h4 class="text-sm text-slate-300">Featured project</h4>
+                <h3 class="text-xl font-semibold">DDoS Attack Detection System</h3>
+                <p class="text-sm text-slate-300 mt-2">ML pipeline with Wireshark preprocessing & Flask dashboard — 95% detection accuracy.</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400">Python • TensorFlow • Flask</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass p-5 proj-card">
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <h4 class="text-sm text-slate-300">Current project working on</h4>
+<h3 class="text-xl font-semibold">Revu — Smart Review Platform</h3>
+<p class="text-sm text-slate-300 mt-2">
+  A web app for collecting, analyzing, and displaying user reviews with sentiment insights. Built with React, Node.js, and PostgreSQL.
+</p>
+</div>
+<div class="text-right">
+  <span class="text-xs text-slate-400">Full-Stack • Web App</span>
+</div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 -mt-12 relative z-20 particle-dots">
+    <!-- ABOUT -->
+    <section id="about" class="reveal glass p-6 md:p-8 mb-8">
+      <div class="md:flex md:items-center md:gap-8">
+        <div class="md:w-2/3">
+          <h2 class="text-2xl font-bold">About</h2>
+          <p class="mt-3 text-slate-300 max-w-2xl">
+            I'm a final-year Computer Science student building secure, scalable web systems and ML-powered security tooling.
+            I love full-stack development (MERN), cloud architecture (AWS), and practical cybersecurity.
+          </p>
+
+          <ul class="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-300">
+            <li>✅ Full stack developer</li>
+            <li>✅ ML models for network threat detection</li>
+            <li>✅ AWS Cloud Practioner</li>
+            <li>✅ Interest in Cybersecurity tools</li>
+          </ul>
+
+          <div class="mt-4 flex gap-3">
+            <a href="#projects" class="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white">View Projects</a>
+            <a href="/resume.pdf" class="px-4 py-2 rounded-full border border-white/10">Download Resume</a>
+          </div>
+        </div>
+
+        <div class="mt-6 md:mt-0 md:w-1/3">
+          <div class="glass p-4">
+            <h4 class="font-semibold">Quick Stats</h4>
+            <div class="mt-3 space-y-3 text-sm text-slate-300">
+              <div class="flex justify-between"><span>Projects</span><span class="font-semibold">3+</span></div>
+              <div class="flex justify-between"><span>Internships</span><span class="font-semibold">0</span></div>
+              <div class="flex justify-between"><span>ML Models</span><span class="font-semibold">2</span></div>
+              <div class="flex justify-between"><span>Cloud Labs</span><span class="font-semibold">10+</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal mb-8">
+      <h2 class="text-2xl font-bold mb-4">Technical Skills</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass p-6">
+          <h3 class="font-semibold">Programming</h3>
+          <p class="text-sm text-slate-300 mt-2">Java • Python • Web development • AWS Cloud • MySQL</p>
+
+          <div class="mt-4 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs text-slate-300"><span>Java</span><span>90%</span></div>
+              <div class="skill-track mt-1"><div data-fill="90" class="skill-fill"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300"><span>Web Development</span><span>70%</span></div>
+              <div class="skill-track mt-1"><div data-fill="70" class="skill-fill"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300"><span>AWS Cloud Services</span><span>80%</span></div>
+              <div class="skill-track mt-1"><div data-fill="80" class="skill-fill"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300"><span>Cybersecurity tools</span><span>80%</span></div>
+              <div class="skill-track mt-1"><div data-fill="80" class="skill-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass p-6">
+  <h3 class="font-semibold">Tools & Concepts</h3>
+  <ul class="list-disc list-inside text-sm text-slate-300 mt-2 space-y-1">
+    <li>DSA</li>
+    <li>Aptitude (Numerical, Verbal & Reasoning)</li>
+<li>Core Concepts - OOPS, Operating Systems, Computer newtorks</li>
+    <li>Wireshark</li>
+    <li>Nmap</li>
+    <li>MySQL</li>
+    <li>Git</li>
+  </ul>
+</div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal mb-8">
+      <h2 class="text-2xl font-bold mb-4">Projects</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="glass p-4 proj-card reveal" tabindex="0" data-project="1">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold">DDoS Attack Detection</h3>
+              <p class="text-xs text-slate-300 mt-2">Real-time ML detection from packet captures (Wireshark) + Flask dashboard.</p>
+            </div>
+            <div class="text-xs text-slate-400">Python • TensorFlow</div>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button data-open-project="1" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-sm">Details</button>
+            <a href="https://github.com/Jagan20278/Cyber.git" target="_blank" class="px-3 py-1 rounded-full border border-white/10 text-sm">Source</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="glass p-4 proj-card reveal" tabindex="0" data-project="2">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold">E-commerce Web App</h3>
+              <p class="text-xs text-slate-300 mt-2">MERN stack app with JWT auth, S3 for media and payment integration.</p>
+            </div>
+            <div class="text-xs text-slate-400">MERN • AWS</div>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button data-open-project="2" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-sm">Details</button>
+            <a href="https://github.com/TSN-Teja/frontend.git" target="_blank" class="px-3 py-1 rounded-full border border-white/10 text-sm">Frontend</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="glass p-4 proj-card reveal" tabindex="0" data-project="3">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold">Underwater Object Detection</h3>
+              <p class="text-xs text-slate-300 mt-2">Faster R-CNN trained on COCO-format underwater dataset for marine species detection.</p>
+            </div>
+            <div class="text-xs text-slate-400">PyTorch • OpenCV</div>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button data-open-project="3" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-sm">Details</button>
+            <a href="https://github.com/Jagan20278/DL.git" target="_blank" class="px-3 py-1 rounded-full border border-white/10 text-sm">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs" class="reveal mb-8 glass p-6">
+      <h2 class="text-2xl font-bold">Certifications</h2>
+      <ul class="mt-3 text-slate-300 space-y-1">
+        <li>• AWS Certified Cloud Practitioner (2025)</li>
+        <li>• NVIDIA: Fundamentals of Deep Learning (2025)</li>
+        <li>• NVIDIA: Building LLM Applications w/ Prompt Engineering (2025)</li>
+        <li>• Cisco: JavaScript Essentials (2024)</li>
+        <li>• Ethnus: MERN Full Stack Development (2024)</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal mb-12">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass p-6">
+          <h2 class="text-2xl font-bold">Contact</h2>
+          <p class="mt-2 text-slate-300">Interested in working together? Send a message.</p>
+
+         <form
+  id="contactForm"
+  action="https://formspree.io/f/xqalwlnw"
+  method="POST"
+  class="space-y-3"
+>
+  <input
+    name="name"
+    type="text"
+    required
+    placeholder="Your Name"
+    class="w-full p-2 rounded-md bg-white/5 border border-white/6 text-white text-sm"
+  />
+
+  <input
+    name="email"
+    type="email"
+    required
+    placeholder="you@example.com"
+    class="w-full p-2 rounded-md bg-white/5 border border-white/6 text-white text-sm"
+  />
+
+  <textarea
+    name="message"
+    rows="4"
+    required
+    placeholder="Your Message"
+    class="w-full p-2 rounded-md bg-white/5 border border-white/6 text-white text-sm"
+  ></textarea>
+
+  <!-- Optional: Subject line -->
+  <input type="hidden" name="_subject" value="New message from portfolio" />
+
+  <!-- Honeypot for spam -->
+  <input
+    type="text"
+    name="_gotcha"
+    tabindex="-1"
+    autocomplete="off"
+    style="position:absolute; left:-5000px; top:auto; width:1px; height:1px; overflow:hidden;"
+  />
+
+  <button
+    type="submit"
+    class="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold"
+  >
+    Send Message
+  </button>
+
+  <span id="formStatus" class="ml-3 text-sm text-green-400 hidden">
+    Sent successfully!
+  </span>
+</form>
+        </div>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const form = this;
+    const data = new FormData(form);
+
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      document.getElementById('formStatus').classList.remove('hidden');
+      form.reset();
+    } else {
+      alert('Oops! Could not send your message');
+    }
+  });
+</script>
+
+        <div class="glass p-6">
+          <h3 class="font-semibold">Get in touch</h3>
+          <p class="text-slate-300 mt-2">Email: <a href="mailto:jagankolli2004@gmail.com" class="text-indigo-300">jagankolli2004@gmail.com</a></p>
+          <p class="text-slate-300 mt-1">Phone: <a href="tel:+917013444653" class="text-indigo-300">+91 70134 44653</a></p>
+
+          <div class="mt-4">
+            <h4 class="text-sm text-slate-300">Socials</h4>
+            <div class="mt-2 flex gap-3">
+              <a class="icon-btn" href="https://github.com/Jagan20278" target="_blank">GitHub</a>
+              <a class="icon-btn" href="https://www.linkedin.com/in/jagan-k-90ab39306/" target="_blank">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h4 class="text-sm text-slate-300">Location</h4>
+            <p class="text-slate-300 text-sm mt-1">Guntur, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="mt-12 py-6 text-center text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p>&copy; <span id="year"></span> Jagan Mohan Rao Kolli — Built with ❤️</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT MODAL (single modal used for all) -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div class="relative max-w-3xl w-full mx-4 glass p-6 rounded-xl z-10">
+      <button id="closeModal" class="absolute right-4 top-4 p-2 rounded-full bg-white/5">✕</button>
+      <div id="modalContent">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    const qs = (s) => document.querySelector(s);
+    const qsa = (s) => [...document.querySelectorAll(s)];
+
+    // mobile menu toggle
+    const mobileToggle = qs('#mobileToggle'), mobileMenu = qs('#mobileMenu');
+    mobileToggle?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // reveal on scroll
+    const revealElems = qsa('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElems.forEach(el => revealObserver.observe(el));
+
+    // animate skill bars when visible
+    const skillFills = qsa('.skill-fill');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) {
+          const fills = ent.target.querySelectorAll('.skill-fill');
+          fills.forEach(f => {
+            const v = f.getAttribute('data-fill') || f.dataset.fill;
+            f.style.width = (v ? v : 80) + '%';
+          });
+          skillObserver.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    // observe nearest container of skill fills (the #skills section)
+    const skillsSection = qs('#skills');
+    if (skillsSection) skillObserver.observe(skillsSection);
+
+    // project modal logic
+    const modal = qs('#projectModal');
+    const modalContent = qs('#modalContent');
+    const projectData = {
+      1: {
+        title: 'DDoS Attack Detection System',
+        tech: 'Python, Scikit-Learn, TensorFlow, Flask, Wireshark',
+        bullets: [
+          'Built ML pipeline detecting DDoS with 95% accuracy on large packet datasets.',
+          'Feature engineered flow-level features from Wireshark captures to reduce false positives.',
+          'Deployed monitoring dashboard with Flask and automated IP blocking rules.'
+        ],
+        link: 'https://github.com/Jagan20278/Cyber.git'
+      },
+      2: {
+        title: 'E-commerce Web Application',
+        tech: 'MongoDB, Express.js, React.js, Node.js, Redux, JWT, AWS S3',
+        bullets: [
+          'Secure full-stack e-commerce platform with JWT auth and payment integration.',
+          'Optimised API response times and used AWS S3 for image storage & CDN caching.',
+          'Handled 100+ concurrent sessions with session/sessionless architecture.'
+        ],
+        link: 'https://github.com/TSN-Teja/frontend.git'
+      },
+      3: {
+        title: 'Underwater Object Detection (Faster R-CNN)',
+        tech: 'Python, PyTorch, Faster R-CNN, OpenCV',
+        bullets: [
+          'Trained Faster R-CNN on COCO-format underwater dataset; achieved +12% improvement via transfer learning.',
+          'Classified 7 marine species with 90%+ precision for research support.',
+          'Automated data preprocessing pipeline to speed up training by 40%.'
+        ],
+        link: 'https://github.com/Jagan20278/DL.git'
+      }
+    };
+
+    qsa('[data-open-project]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.currentTarget.getAttribute('data-open-project');
+        const p = projectData[id];
+        if (!p) return;
+        modalContent.innerHTML = `
+          <h2 class="text-2xl font-bold mb-2">${p.title}</h2>
+          <p class="text-sm text-slate-300 mb-3">${p.tech}</p>
+          <ul class="list-disc ml-5 text-slate-300 mb-3">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+          <a href="${p.link}" target="_blank" class="inline-block mt-2 px-4 py-2 rounded-full bg-indigo-600 text-white">View Source</a>
+        `;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    qs('#closeModal')?.addEventListener('click', () => {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    });
+    // hide modal when clicking backdrop
+    modal?.addEventListener('click', (ev) => {
+      if (ev.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    });
+
+    // contact form demo (no backend) — show success then reset
+    qs('#contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = qs('#formStatus');
+      status.classList.remove('hidden');
+      setTimeout(() => {
+        status.classList.add('hidden');
+        e.target.reset();
+      }, 2000);
+    });
+
+    // progressive reveal for project cards (stagger)
+    window.addEventListener('load', () => {
+      qsa('#projects .reveal').forEach((el,i) => {
+        setTimeout(()=> el.classList.add('visible'), 180 + i*120);
+      });
+      // set year
+      qs('#year').textContent = new Date().getFullYear();
+    });
+
+    // Smooth in-page anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.length > 1) {
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
